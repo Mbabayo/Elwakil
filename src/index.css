@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest-950: #003827;
+  --color-forest-900: #004A34;
+  --color-forest-800: #005B40;
+  --color-forest-700: #008F5A;
+  --color-gold-accent: #FFC400;
+}
+
+:root {
+  --brand-primary: #005B40;
+  --brand-dark: #004430;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F3F7F5;
+    color: #0F231B;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #0B1410;
+    color: #E6EEE8;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Printed sheets, report cards, transcripts, and certificates */
+.doc-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.doc-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.doc-sheet th,
+.doc-sheet td {
+  border: 1px solid #94a3b8;
+  padding: 6px 8px;
+  color: #0f172a;
+}
+
+.doc-sheet th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.a4-report-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.a4-broadsheet-sheet {
+  width: 100%;
+  max-width: 297mm;
+  margin-left: auto;
+  margin-right: auto;
+  page: broadsheet;
+}
+
+.a4-broadsheet-sheet th {
+  background: #123d28;
+  color: #ffffff;
+  font-weight: 800;
+  border-color: #123d28;
+}
+
+.a4-broadsheet-sheet td {
+  font-weight: 700;
+}
+
+.cert-frame {
+  position: relative;
+  border: 10px double var(--cert-color, #1b6b44);
+  padding: 28px 34px;
+  text-align: center;
+  color: #1a1a1a;
+  background: #ffffff;
+  font-family: var(--font-serif);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cert-frame.tpl-modern {
+  border: 0;
+  border-left: 18px solid var(--cert-color, #1b6b44);
+  border-right: 18px solid var(--cert-color, #1b6b44);
+  background: linear-gradient(#ffffff, #f3f8f5);
+}
+
+.cert-frame.tpl-royal {
+  border: 8px solid var(--cert-color, #1b6b44);
+  outline: 3px solid #c9a227;
+  outline-offset: -18px;
+  background: #fffdf4;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+
+@page broadsheet {
+  size: A4 landscape;
+  margin: 7mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .doc-sheet {
+    border: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .a4-report-sheet {
+    min-height: 278mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  .a4-broadsheet-sheet {
+    overflow: visible !important;
+  }
+  .print-page-break {
+    break-after: page;
+  }
+  .print-page-break:last-child {
+    break-after: auto;
+  }
+  .qr-card {
+    break-inside: avoid;
+  }
+  .cr80-sheet {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8mm !important;
+    justify-content: center !important;
+  }
+  .cr80-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Live Theme Customization Bindings */
+.bg-\[\#1b6b44\] {
+  background-color: var(--brand-primary, #1b6b44);
+}
+.hover\:bg-\[\#145335\]:hover {
+  background-color: var(--brand-dark, #123d28);
+}
+.bg-\[\#123d28\] {
+  background-color: var(--brand-dark, #123d28);
+}
+.border-\[\#1b6b44\],
+.border-\[\#123d28\] {
+  border-color: var(--brand-primary, #1b6b44);
+}
+html:not(.dark) .text-\[\#1b6b44\] {
+  color: var(--brand-primary, #1b6b44);
+}
+html:not(.dark) .text-\[\#123d28\] {
+  color: var(--brand-dark, #123d28);
+}
+
